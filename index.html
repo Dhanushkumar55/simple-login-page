@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Login</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SUCCESS POPUP -->
+<div class="success-popup" id="successPopup">
+
+    <div class="success-icon">
+        <i class="ri-check-line"></i>
+    </div>
+
+    <div class="success-content">
+        <h3>Login Successful!</h3>
+        <p>Welcome back. You have successfully logged in.</p>
+    </div>
+
+    <button id="closePopup">
+        <i class="ri-close-line"></i>
+    </button>
+
+</div>
+
+    <div class="background-overlay"></div>
+
+    <div class="page-container">
+
+        <!-- ================= LOGIN FORM ================= -->
+
+        <div class="login-box" id="loginBox">
+
+            <h1>Login</h1>
+
+            <form id="loginForm">
+
+                <div class="input-box">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Username">
+
+                    <i class="ri-user-line"></i>
+                </div>
+
+                <div class="input-box">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password">
+
+                    <i
+                        class="ri-lock-line"
+                        id="passwordIcon">
+                    </i>
+                </div>
+
+                <div class="options">
+
+                    <label>
+                        <input type="checkbox" id="remember">
+                        Remember me
+                    </label>
+
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <p class="message" id="loginMessage"></p>
+
+                <button
+                    type="submit"
+                    class="login-btn">
+                    Login
+                </button>
+
+                <div class="create-account">
+
+                    <span>
+                        Don't have an account?
+                    </span>
+
+                    <a href="#" id="createAccount">
+                        Create Account
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= REGISTER FORM ================= -->
+
+        <div class="register-box" id="registerBox">
+
+            <div class="register-header">
+
+                <div class="register-icon">
+                    <i class="ri-user-add-line"></i>
+                </div>
+
+                <div>
+                    <h2>Create Account</h2>
+                    <p>Join us and create your profile</p>
+                </div>
+
+            </div>
+
+
+            <form id="registerForm">
+
+                <!-- Full Name -->
+
+                <div class="register-input">
+
+                    <label>Full Name</label>
+
+                    <div class="field">
+
+                        <i class="ri-user-3-line"></i>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Username -->
+
+                <div class="register-input">
+
+                    <label>Username</label>
+
+                    <div class="field">
+
+                        <i class="ri-at-line"></i>
+
+                        <input
+                            type="text"
+                            id="registerUsername"
+                            placeholder="Choose a username">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email -->
+
+                <div class="register-input">
+
+                    <label>Email Address</label>
+
+                    <div class="field">
+
+                        <i class="ri-mail-line"></i>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@gmail.com">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Phone -->
+
+                <div class="register-input">
+
+                    <label>Phone Number</label>
+
+                    <div class="field">
+
+                        <i class="ri-phone-line"></i>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            placeholder="Enter phone number">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Two columns -->
+
+                <div class="two-columns">
+
+                    <!-- DOB -->
+
+                    <div class="register-input">
+
+                        <label>Date of Birth</label>
+
+                        <div class="field">
+
+                            <i class="ri-calendar-line"></i>
+
+                            <input
+                                type="date"
+                                id="dob">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Gender -->
+
+                    <div class="register-input">
+
+                        <label>Gender</label>
+
+                        <div class="field">
+
+                            <i class="ri-men-line"></i>
+
+                            <select id="gender">
+
+                                <option value="">
+                                    Select
+                                </option>
+
+                                <option value="Male">
+                                    Male
+                                </option>
+
+                                <option value="Female">
+                                    Female
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Country -->
+
+                <div class="register-input">
+
+                    <label>Country</label>
+
+                    <div class="field">
+
+                        <i class="ri-global-line"></i>
+
+                        <select id="country">
+
+                            <option value="">
+                                Select your country
+                            </option>
+
+                            <option value="India">
+                                India
+                            </option>
+
+                            <option value="USA">
+                                United States
+                            </option>
+
+                            <option value="UK">
+                                United Kingdom
+                            </option>
+
+                            <option value="Canada">
+                                Canada
+                            </option>
+
+                            <option value="Australia">
+                                Australia
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="register-input">
+
+                    <label>Password</label>
+
+                    <div class="field">
+
+                        <i class="ri-lock-password-line"></i>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password">
+
+                        <i
+                            class="ri-eye-line eye"
+                            id="registerPasswordIcon">
+                        </i>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+
+                <div class="register-input">
+
+                    <label>Confirm Password</label>
+
+                    <div class="field">
+
+                        <i class="ri-shield-check-line"></i>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm your password">
+
+                    </div>
+
+                </div>
+
+
+                <!-- Terms -->
+
+                <label class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms">
+
+                    <span>
+                        I agree to the
+                        <a href="#">Terms & Conditions</a>
+                    </span>
+
+                </label>
+
+
+                <!-- Message -->
+
+                <p
+                    class="message"
+                    id="registerMessage">
+                </p>
+
+
+                <!-- Register Button -->
+
+                <button
+                    type="submit"
+                    class="register-btn">
+
+                    Create Account
+                    <i class="ri-arrow-right-line"></i>
+
+                </button>
+
+
+                <!-- Back Login -->
+
+                <div class="back-login">
+
+                    Already have an account?
+
+                    <a href="#" id="backToLogin">
+                        Login
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
